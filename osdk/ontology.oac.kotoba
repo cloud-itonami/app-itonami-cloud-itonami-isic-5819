@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5819
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.specialtypublishing5819.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5819")
+  (:iri-base "https://itonami.cloud/ns/specialty-publishing-5819#")
+
+  (class :specialty-publishing-5819/ProductionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:specialty-publishing-5819/DomainGovernedArtifact])
+    (:primary-key :specialty-publishing-5819/entityId)
+    (:required [:specialty-publishing-5819/entityId :specialty-publishing-5819/title :specialty-publishing-5819/formatCode :specialty-publishing-5819/quantity :specialty-publishing-5819/startedAt :specialty-publishing-5819/completedAt :specialty-publishing-5819/isApproved])
+    (:invariant "A ProductionRecord must have a verified title and a non-null formatCode before it can be linked to any DistributionSchedule.")
+    (:meaning "governed-entity"))
+
+  (class :specialty-publishing-5819/DistributionSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:specialty-publishing-5819/DomainGovernedArtifact])
+    (:primary-key :specialty-publishing-5819/entityId)
+    (:required [:specialty-publishing-5819/entityId :specialty-publishing-5819/destinationRegion :specialty-publishing-5819/scheduledDate :specialty-publishing-5819/carrierName :specialty-publishing-5819/estimatedCost :specialty-publishing-5819/isDelivered])
+    (:invariant "A GovernorDecision with isFinal=true must have advisorConfidence >= 0.7 and cannot be modified after decidedAt.")
+    (:meaning "decision-gate"))
+
+  (class :specialty-publishing-5819/ContentConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:specialty-publishing-5819/DomainGovernedArtifact])
+    (:primary-key :specialty-publishing-5819/entityId)
+    (:required [:specialty-publishing-5819/entityId :specialty-publishing-5819/concernType :specialty-publishing-5819/severity :specialty-publishing-5819/raisedAt :specialty-publishing-5819/resolvedAt :specialty-publishing-5819/isResolved])
+    (:invariant "A ProposalLog must have reviewStatus in {pending, advised, governed, decided} and cannot skip stages.")
+    (:meaning "allowlist-entry"))
+
+  (class :specialty-publishing-5819/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:specialty-publishing-5819/DomainGovernedArtifact])
+    (:primary-key :specialty-publishing-5819/entityId)
+    (:required [:specialty-publishing-5819/entityId :specialty-publishing-5819/decisionOutcome :specialty-publishing-5819/rationale :specialty-publishing-5819/decidedAt :specialty-publishing-5819/advisorConfidence :specialty-publishing-5819/isFinal])
+    (:invariant "A ContentConcern with severity=critical must be resolved within 72 hours of raisedAt or auto-escalate.")
+    (:meaning "flagged-artifact"))
+
+  (class :specialty-publishing-5819/ProposalLog
+    (:extends [:kotoba/Resource])
+    (:implements [:specialty-publishing-5819/DomainGovernedArtifact])
+    (:primary-key :specialty-publishing-5819/entityId)
+    (:required [:specialty-publishing-5819/entityId :specialty-publishing-5819/operationType :specialty-publishing-5819/proposedAt :specialty-publishing-5819/reviewStatus :specialty-publishing-5819/budgetEstimate :specialty-publishing-5819/isApproved])
+    (:invariant "An AuditLedgerEntry with isImmutable=true must have a valid payloadHash and cannot be deleted or edited.")
+    (:meaning "immutable-trail"))
+
+  (class :specialty-publishing-5819/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:specialty-publishing-5819/DomainGovernedArtifact])
+    (:primary-key :specialty-publishing-5819/entityId)
+    (:required [:specialty-publishing-5819/entityId :specialty-publishing-5819/eventType :specialty-publishing-5819/actorId :specialty-publishing-5819/occurredAt :specialty-publishing-5819/payloadHash :specialty-publishing-5819/isImmutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit trail entry recording state transitions and governance actions."))
+
+  (relation :specialty-publishing-5819/productionRecordHasConcern
+    (:from :specialty-publishing-5819/ProductionRecord)
+    (:to :specialty-publishing-5819/ContentConcern)
+    (:foreign-key :specialty-publishing-5819/entityId))
+
+  (relation :specialty-publishing-5819/proposalLogTriggersDecision
+    (:from :specialty-publishing-5819/ProposalLog)
+    (:to :specialty-publishing-5819/GovernorDecision)
+    (:foreign-key :specialty-publishing-5819/entityId))
+
+  (relation :specialty-publishing-5819/productionRecordScheduledForDistribution
+    (:from :specialty-publishing-5819/ProductionRecord)
+    (:to :specialty-publishing-5819/DistributionSchedule)
+    (:foreign-key :specialty-publishing-5819/entityId))
+
+  (relation :specialty-publishing-5819/governorDecisionAuditedBy
+    (:from :specialty-publishing-5819/GovernorDecision)
+    (:to :specialty-publishing-5819/AuditLedgerEntry)
+    (:foreign-key :specialty-publishing-5819/entityId))
+
+  (relation :specialty-publishing-5819/proposalLogReferencesProduction
+    (:from :specialty-publishing-5819/ProposalLog)
+    (:to :specialty-publishing-5819/ProductionRecord)
+    (:foreign-key :specialty-publishing-5819/entityId))
+
+  (action :specialty-publishing-5819/log-production-record
+    (:target :specialty-publishing-5819/ProductionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new production record for a card, calendar, or poster run within the ISIC 5819 pipeline."))
+
+  (action :specialty-publishing-5819/schedule-production-operation
+    (:target :specialty-publishing-5819/DistributionSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a distribution schedule linked to an approved production record."))
+
+  (action :specialty-publishing-5819/coordinate-distribution
+    (:target :specialty-publishing-5819/DistributionSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the status and logistics details of an existing distribution schedule."))
+
+  (action :specialty-publishing-5819/flag-content-concern
+    (:target :specialty-publishing-5819/ContentConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a new content concern against a production record for editorial or rights review."))
+
+  (action :specialty-publishing-5819/render-governor-decision
+    (:target :specialty-publishing-5819/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a Governor decision (commit, hold, or escalate) on a pending proposal."))
+
+  (action :specialty-publishing-5819/append-audit-entry
+    (:target :specialty-publishing-5819/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit trail entry capturing a state transition or governance action."))
+
+)
