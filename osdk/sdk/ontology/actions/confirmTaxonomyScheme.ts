@@ -8,14 +8,26 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace logProductionRecord {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    completedAt: {
-      displayName: 'CompletedAt';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,20 +41,8 @@ export namespace logProductionRecord {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    formatCode: {
-      displayName: 'FormatCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,26 +53,32 @@ export namespace logProductionRecord {
       nullable: false;
       type: 'string';
     };
-    isApproved: {
-      displayName: 'IsApproved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    quantity: {
-      displayName: 'Quantity';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
-    startedAt: {
-      displayName: 'StartedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    title: {
-      displayName: 'Title';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,30 +98,32 @@ export namespace logProductionRecord {
   };
 
   /**
-   * Create a new production record for a card, calendar, or poster run within the ISIC 5819 pipeline.
+   * Confirm ISIC-5819 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
-
-    readonly formatCode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly quantity: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly title: ActionParam.PrimitiveType<'string'>;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace logProductionRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new production record for a card, calendar, or poster run within the ISIC 5819 pipeline.
+     * Confirm ISIC-5819 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: logProductionRecord.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<logProductionRecord.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Create a new production record for a card, calendar, or poster run within the ISIC 5819 pipeline.
+ * Confirm ISIC-5819 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} formatCode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"integer">} quantity
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
- * @param {ActionParam.PrimitiveType<"string">} title
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface logProductionRecord extends ActionDefinition<logProductionRecord.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'logProductionRecord';
-    description: 'Create a new production record for a card, calendar, or poster run within the ISIC 5819 pipeline.';
-    displayName: 'Log Production Record';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISIC-5819 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      ProductionRecord: {
+      Isic5819SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: logProductionRecord.ParamsDefinition;
-    rid: 'ri.action.log-production-record';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'log-production-record';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: logProductionRecord.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'logProductionRecord';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'log-production-record';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const logProductionRecord: logProductionRecord = {
-  apiName: 'logProductionRecord',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'log-production-record',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

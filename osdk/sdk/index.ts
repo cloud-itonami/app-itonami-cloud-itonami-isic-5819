@@ -1,23 +1,16 @@
-export {
-  appendAuditEntry,
-  coordinateDistribution,
-  flagContentConcern,
-  logProductionRecord,
-  renderGovernorDecision,
-  scheduleProductionOperation,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  ContentConcern,
-  DistributionSchedule,
-  GovernorDecision,
-  ProductionRecord,
-  ProposalLog,
+  RepositoryAnchor,
+  Isic5819ConceptNode,
+  Isic5819CrosswalkEdge,
+  Isic5819Receipt,
+  Isic5819SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
