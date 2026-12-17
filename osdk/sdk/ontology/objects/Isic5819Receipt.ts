@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernorDecision } from './GovernorDecision.js';
-import type { ProductionRecord } from './ProductionRecord.js';
+import type { Isic5819SchemeEntry } from './Isic5819SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProposalLog {
+export namespace Isic5819Receipt {
   export type PropertyKeys =
-    | 'budgetEstimate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'operationType'
-    | 'proposedAt'
-    | 'reviewStatus'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly decisions: GovernorDecision.ObjectSet;
-    readonly productionRecords: ProductionRecord.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic5819SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BudgetEstimate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly budgetEstimate: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace ProposalLog {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace ProposalLog {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperationType'
+     *   display name: 'ReceiptId'
      */
-    readonly operationType: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProposedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewStatus'
+     *   display name: 'RootCid'
      */
-    readonly reviewStatus: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace ProposalLog {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProposalLog, ProposalLog.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5819Receipt, Isic5819Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProposalLog.Props = keyof ProposalLog.Props,
-  > = $Osdk.Instance<ProposalLog, OPTIONS, K>;
+    K extends keyof Isic5819Receipt.Props = keyof Isic5819Receipt.Props,
+  > = $Osdk.Instance<Isic5819Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProposalLog.Props = keyof ProposalLog.Props,
+    K extends keyof Isic5819Receipt.Props = keyof Isic5819Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProposalLog extends $ObjectTypeDefinition {
+export interface Isic5819Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProposalLog';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic5819Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProposalLog.ObjectSet;
-    props: ProposalLog.Props;
-    linksType: ProposalLog.Links;
-    strictProps: ProposalLog.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ProposalLog';
-    description: 'An entry in the closed proposal-op allowlist, recording proposed production or distribution operations.';
-    displayName: 'Proposal Log';
+    objectSet: Isic5819Receipt.ObjectSet;
+    props: Isic5819Receipt.Props;
+    linksType: Isic5819Receipt.Links;
+    strictProps: Isic5819Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic5819Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-5819.';
+    displayName: 'ISIC-5819 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface ProposalLog extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      decisions: $ObjectMetadata.Link<GovernorDecision, true>;
-      productionRecords: $ObjectMetadata.Link<ProductionRecord, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic5819SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BudgetEstimate'
+       *   display name: 'CanonicalTargetId'
        */
-      budgetEstimate: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface ProposalLog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface ProposalLog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationType'
+       *   display name: 'ReceiptId'
        */
-      operationType: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewStatus'
+       *   display name: 'RootCid'
        */
-      reviewStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface ProposalLog extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ProposalLog';
+    rid: 'ri.Isic5819Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProposalLog = {
+export const Isic5819Receipt = {
   type: 'object',
-  apiName: 'ProposalLog',
+  apiName: 'Isic5819Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProposalLog',
+    rid: 'ri.Isic5819Receipt',
   },
-} satisfies ProposalLog & { internalDoNotUseMetadata: { rid: string } } as ProposalLog;
+} satisfies Isic5819Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic5819Receipt;
